@@ -1,0 +1,18 @@
+.education-card {
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.education-card:hover {
+  border-color: rgba(0, 212, 255, 0.35);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.28);
+}
+
+.edu-icon {
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.education-card:hover .edu-icon {
+  transform: translateY(-1px) scale(1.08);
+  filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.4));
+}

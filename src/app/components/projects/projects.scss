@@ -1,0 +1,62 @@
+.project-filter {
+  border: 1px solid transparent;
+}
+
+.project-filter-active {
+  background: #00d4ff;
+  color: #0a0a0a;
+}
+
+.project-filter-default {
+  background: #1f2937;
+  color: #ffffff;
+}
+
+.project-filter-default:hover {
+  background: #2b3647;
+}
+
+.project-card {
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-image-wrap {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.project-image {
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.project-title {
+  transition: color 0.3s ease;
+}
+
+.project-card:hover {
+  border-color: rgba(0, 212, 255, 0.35);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.28);
+}
+
+.project-card:hover .project-title {
+  color: #00d4ff;
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.06);
+  filter: saturate(1.05);
+}
+
+.project-tech {
+  background: rgba(0, 212, 255, 0.16);
+  color: #00d4ff;
+}
+
+.project-link-live svg,
+.project-link-code svg {
+  transition: transform 0.25s ease;
+}
+
+.project-link-live:hover svg {
+  transform: translate(1px, -1px);
+}

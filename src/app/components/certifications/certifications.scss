@@ -1,0 +1,26 @@
+.cert-card {
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-card:hover {
+  border-color: rgba(0, 212, 255, 0.35);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.28);
+}
+
+.cert-icon {
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.cert-card:hover .cert-icon {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.4));
+}
+
+.cert-link svg {
+  transition: transform 0.25s ease;
+}
+
+.cert-link:hover svg {
+  transform: translate(1px, -1px);
+}

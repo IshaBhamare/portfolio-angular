@@ -1,0 +1,39 @@
+<!--
+<section id="certifications" class="py-20 bg-dark-bg text-white">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="mb-12" appRevealOnScroll [revealDelay]="100">
+            <h2 class="text-3xl md:text-4xl font-bold mb-3">
+                Certifications<span class="text-neon-blue">.</span>
+            </h2>
+            <p class="text-gray-400 max-w-2xl">Professional certifications and courses.</p>
+            <div class="mt-4 h-1 w-16 bg-neon-blue rounded-full"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="cert-card rounded-xl bg-[#111827]/85 border border-gray-800 p-5 md:p-6 h-full flex flex-col"
+                *ngFor="let cert of certifications; let i = index" appRevealOnScroll [revealDelay]="180 + (i * 100)">
+                <svg xmlns="http://www.w3.org/2000/svg" class="cert-icon w-6 h-6 text-neon-blue mb-3" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm0-6l2.122 4.297 4.742.689-3.432 3.346.81 4.723L12 12.824 7.758 15.055l.81-4.723L5.136 6.986l4.742-.689L12 2z" />
+                </svg>
+
+                <h3 class="font-semibold text-white text-sm mb-1">{{ cert.name }}</h3>
+                <p class="text-gray-400 text-xs mb-1">{{ cert.organization }}</p>
+                <p class="font-mono text-xs text-gray-400 mb-3">{{ cert.year }}</p>
+
+                <a *ngIf="cert.link" [href]="cert.link" target="_blank" rel="noopener noreferrer"
+                    class="cert-link mt-auto inline-flex items-center gap-1 text-xs text-neon-blue hover:underline">
+                    View Certificate
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7m0 0v7m0-7L10 14" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M5 12v7a2 2 0 002 2h7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+-->

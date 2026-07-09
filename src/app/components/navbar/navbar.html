@@ -1,0 +1,99 @@
+<nav class="fixed w-full z-50 transition-all duration-300"
+  [ngClass]="isScrolled
+    ? (themeService.isDark
+      ? 'bg-black/90 backdrop-blur-md border-b border-gray-800'
+      : 'bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm')
+    : 'bg-transparent'">
+
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center" id="nav-logo">
+    <!-- Logo -->
+    <a href="#" class="text-neon-blue text-2xl font-bold tracking-wider hover:text-white transition-colors">
+      &lt;{{ logoInitials }} /&gt;
+    </a>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex items-center gap-8">
+      <li><a href="#home" class="text-gray-300 hover:text-neon-blue transition-colors text-sm font-medium">Home</a></li>
+      <li><a href="#about" class="text-gray-300 hover:text-neon-blue transition-colors text-sm font-medium">About</a>
+      </li>
+      <li><a href="#experience"
+          class="text-gray-300 hover:text-neon-blue transition-colors text-sm font-medium">Experience</a></li>
+      <li><a href="#skills" class="text-gray-300 hover:text-neon-blue transition-colors text-sm font-medium">Skills</a>
+      </li>
+      <li><a href="#education"
+          class="text-gray-300 hover:text-neon-blue transition-colors text-sm font-medium">Education</a></li>
+      <!-- <li><a href="#certifications"
+          class="text-gray-300 hover:text-neon-blue transition-colors text-sm font-medium">Certifications</a></li> -->
+      <li><a href="#projects"
+          class="text-gray-300 hover:text-neon-blue transition-colors text-sm font-medium">Projects</a></li>
+      <li><a href="#contact"
+          class="text-gray-300 hover:text-neon-blue transition-colors text-sm font-medium">Contact</a></li>
+
+      <!-- Theme Toggle Placeholder -->
+      <li>
+        <button class="p-2 rounded-full hover:bg-gray-800/70 transition-colors text-gray-300" (click)="toggleTheme()"
+          [attr.aria-label]="themeService.isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+          <svg *ngIf="themeService.isDark" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 12.79A9 9 0 1111.21 3c0 .33.02.66.05.99A7 7 0 0021 12.79z" />
+          </svg>
+          <svg *ngIf="!themeService.isDark" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+      </li>
+    </ul>
+
+    <!-- Mobile Menu Button -->
+    <button class="md:hidden text-white focus:outline-none" (click)="toggleMenu()">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path *ngIf="!isMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16" />
+        <path *ngIf="isMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  <div *ngIf="isMenuOpen" class="md:hidden backdrop-blur-md absolute w-full border-b"
+    [ngClass]="themeService.isDark ? 'bg-black/95 border-gray-800' : 'bg-white/95 border-slate-200'">
+    <ul class="flex flex-col p-6 gap-4">
+      <li><a href="#home" (click)="toggleMenu()"
+          class="block text-gray-300 hover:text-neon-blue transition-colors">Home</a></li>
+      <li><a href="#about" (click)="toggleMenu()"
+          class="block text-gray-300 hover:text-neon-blue transition-colors">About</a></li>
+      <li><a href="#experience" (click)="toggleMenu()"
+          class="block text-gray-300 hover:text-neon-blue transition-colors">Experience</a></li>
+      <li><a href="#skills" (click)="toggleMenu()"
+          class="block text-gray-300 hover:text-neon-blue transition-colors">Skills</a></li>
+      <li><a href="#education" (click)="toggleMenu()"
+          class="block text-gray-300 hover:text-neon-blue transition-colors">Education</a></li>
+      <li><a href="#certifications" (click)="toggleMenu()"
+          class="block text-gray-300 hover:text-neon-blue transition-colors">Certifications</a></li>
+      <li><a href="#projects" (click)="toggleMenu()"
+          class="block text-gray-300 hover:text-neon-blue transition-colors">Projects</a></li>
+      <li><a href="#contact" (click)="toggleMenu()"
+          class="block text-gray-300 hover:text-neon-blue transition-colors">Contact</a></li>
+      <li>
+        <button (click)="toggleTheme()"
+          class="inline-flex items-center gap-2 text-gray-300 hover:text-neon-blue transition-colors">
+          <svg *ngIf="themeService.isDark" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 12.79A9 9 0 1111.21 3c0 .33.02.66.05.99A7 7 0 0021 12.79z" />
+          </svg>
+          <svg *ngIf="!themeService.isDark" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          {{ themeService.isDark ? 'Dark Mode' : 'Light Mode' }}
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav>

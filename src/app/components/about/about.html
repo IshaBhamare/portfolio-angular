@@ -1,0 +1,65 @@
+<section id="about" class="py-20 bg-dark-bg text-white">
+    <div class="max-w-6xl mx-auto px-6">
+
+        <!-- Title Section -->
+        <div class="mb-12 animate-fade-in-up" style="animation-delay: 0.1s">
+            <h2 class="text-3xl md:text-4xl font-bold mb-3">
+                About Me<span class="text-neon-blue">.</span>
+            </h2>
+            <p class="text-gray-400 max-w-2xl">A bit about who I am and what drives me.</p>
+            <div class="mt-4 h-1 w-16 bg-neon-blue rounded-full"></div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="grid md:grid-cols-2 gap-10">
+
+            <!-- Column 1: Summary -->
+            <div class="space-y-5 animate-fade-in-up" style="animation-delay: 0.2s">
+                <p class="leading-relaxed text-gray-300">
+                    {{ personalInfo.aboutSummary }}
+                </p>
+                <div class="flex items-center gap-2 text-gray-400">
+                    <!-- MapPin Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-neon-blue" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    {{ personalInfo.location }}
+                </div>
+            </div>
+
+            <!-- Column 2: Career Objective -->
+            <div class="space-y-5 animate-fade-in-up" style="animation-delay: 0.3s">
+                <div class="flex items-start gap-3">
+                    <!-- Target Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-neon-blue mt-1 shrink-0" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <div>
+                        <h3 class="font-semibold text-white mb-1">Career Objective</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            {{ personalInfo.careerObjective }}
+                        </p>
+                    </div>
+                </div>
+
+                <a [href]="personalInfo.resumeUrl" download="Isha_Bhamare-Resume.pdf"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-neon-blue text-dark-bg font-bold text-sm hover:opacity-90 transition-all hover:shadow-[0_0_15px_rgba(0,212,255,0.4)]">
+                    <!-- Download Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Download Resume
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>

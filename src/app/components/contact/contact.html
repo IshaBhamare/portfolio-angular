@@ -1,0 +1,110 @@
+﻿<section id="contact" class="py-20 bg-dark-bg text-white">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="mb-12" appRevealOnScroll [revealDelay]="100">
+            <h2 class="text-3xl md:text-4xl font-bold mb-3">
+                Get In Touch<span class="text-neon-blue">.</span>
+            </h2>
+            <p class="text-gray-400 max-w-2xl">Have a question or want to work together?</p>
+            <div class="mt-4 h-1 w-16 bg-neon-blue rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-5 gap-10">
+            <div class="md:col-span-2" appRevealOnScroll [revealDelay]="120">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3" *ngFor="let item of contactItems; let i = index"
+                        appRevealOnScroll [revealDelay]="160 + (i * 80)">
+                        <div
+                            class="contact-icon w-10 h-10 rounded-lg bg-[rgba(0,212,255,0.18)] flex items-center justify-center shrink-0 text-neon-blue">
+                            <ng-container [ngSwitch]="item.icon">
+                                <svg *ngSwitchCase="'mail'" xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M16 12H8m8-4H8m8 8H8m12-9a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V7z" />
+                                </svg>
+                                <svg *ngSwitchCase="'phone'" xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.2l-2.2 1.1a11 11 0 005.3 5.3l1.1-2.2a1 1 0 011.2-.5l4.5 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z" />
+                                </svg>
+                                <svg *ngSwitchCase="'location'" xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <svg *ngSwitchCase="'linkedin'" xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
+                                    <rect x="2" y="9" width="4" height="12" rx="1" ry="1"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                                <svg *ngSwitchCase="'github'" xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+                                </svg>
+                            </ng-container>
+                        </div>
+
+                        <a *ngIf="item.href" [href]="item.href" [target]="item.href.startsWith('http') ? '_blank' : '_self'"
+                            [rel]="item.href.startsWith('http') ? 'noopener noreferrer' : null"
+                            class="text-sm text-gray-400 hover:text-neon-blue transition-colors">
+                            {{ item.label }}
+                        </a>
+                        <span *ngIf="!item.href" class="text-sm text-gray-400">{{ item.label }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-3" appRevealOnScroll [revealDelay]="200">
+                <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <input formControlName="name" placeholder="Your Name" class="contact-input" />
+                            <p *ngIf="nameCtrl.touched && nameCtrl.errors" class="error-msg">Name is required.</p>
+                        </div>
+                        <div>
+                            <input formControlName="email" placeholder="Your Email" class="contact-input" />
+                            <p *ngIf="emailCtrl.touched && emailCtrl.errors?.['required']" class="error-msg">Email is required.</p>
+                            <p *ngIf="emailCtrl.touched && emailCtrl.errors?.['email']" class="error-msg">Invalid email address.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <input formControlName="subject" placeholder="Subject" class="contact-input" />
+                        <p *ngIf="subjectCtrl.touched && subjectCtrl.errors" class="error-msg">Subject is required.</p>
+                    </div>
+
+                    <div>
+                        <textarea formControlName="message" rows="5" placeholder="Your Message" class="contact-input contact-textarea"></textarea>
+                        <p *ngIf="messageCtrl.touched && messageCtrl.errors" class="error-msg">Message is required.</p>
+                    </div>
+
+                    <button type="submit" [disabled]="isSubmitting" class="send-btn inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold disabled:opacity-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L15 22l-4-9-9-4 20-7z" />
+                        </svg>
+                        {{ isSubmitting ? 'Sending...' : 'Send Message' }}
+                    </button>
+
+                    <div *ngIf="status === 'success'" class="status-msg status-success">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                            <circle cx="12" cy="12" r="9"></circle>
+                        </svg>
+                        Message sent successfully!
+                    </div>
+
+                    <div *ngIf="status === 'error'" class="status-msg status-error">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 9l-6 6M9 9l6 6" />
+                        </svg>
+                        {{ errorMessage }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

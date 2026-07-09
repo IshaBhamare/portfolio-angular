@@ -1,0 +1,73 @@
+.contact-icon {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.contact-icon svg {
+  transition: transform 0.3s ease;
+}
+
+.flex:hover .contact-icon {
+  transform: translateY(-2px);
+  background-color: rgba(0, 212, 255, 0.24);
+}
+
+.flex:hover .contact-icon svg {
+  transform: scale(1.08);
+}
+
+.contact-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(17, 24, 39, 0.85);
+  border: 1px solid #1f2937;
+  color: #ffffff;
+  font-size: 0.875rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-input::placeholder {
+  color: #94a3b8;
+}
+
+.contact-input:focus {
+  outline: none;
+  border-color: rgba(0, 212, 255, 0.55);
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.18);
+}
+
+.contact-textarea {
+  resize: none;
+}
+
+.send-btn {
+  background: #00d4ff;
+  color: #0a0a0a;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.send-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0, 212, 255, 0.35);
+}
+
+.error-msg {
+  color: #f87171;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.status-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.status-success {
+  color: #22c55e;
+}
+
+.status-error {
+  color: #f87171;
+}

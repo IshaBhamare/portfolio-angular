@@ -1,0 +1,9 @@
+.skill-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s ease-out;
+}
+
+.reveal-in-view .skill-fill {
+  transform: scaleX(1);
+}
