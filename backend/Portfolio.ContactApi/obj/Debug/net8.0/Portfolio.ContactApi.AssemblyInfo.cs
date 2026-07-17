@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Portfolio.ContactApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+caa490391ad9e1fadc46559f50eb57188f43b3b1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+66bb975e82be1c32f693f6c3385cdf3fd6bf7c98")]
 [assembly: System.Reflection.AssemblyProductAttribute("Portfolio.ContactApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Portfolio.ContactApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

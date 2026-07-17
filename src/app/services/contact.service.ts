@@ -14,7 +14,7 @@ export interface ContactRequest {
 })
 export class ContactService {
   // Update this URL when deploying your API.
-  private readonly apiUrl = 'https://portfolio-api-dmk8.onrender.com/api/email/send';
+  private readonly apiUrl = 'https://portfolio-api-1-8vl3.onrender.com/api/email/send';
 
   constructor(private readonly http: HttpClient) { }
 
